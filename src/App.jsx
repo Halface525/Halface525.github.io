@@ -7,6 +7,7 @@ import { StudyPage } from "./pages/StudyPage";
 import { WritingPage } from "./pages/WritingPage";
 import { FunPage } from "./pages/FunPage";
 import { ArticlePage } from "./pages/ArticlePage";
+import { Realm } from "./pages/Realm";
 import { HalfPavilion } from "./pages/HalfPavilion";
 
 /** 拉取不蒜子当前页面统计并回填到对应的 span */
@@ -41,6 +42,11 @@ function AppRoutes() {
     refreshBusuanzi();
   }, [location.key]);
 
+  if (location.pathname === "/bookshelf") return <HalfPavilion />;
+  if (["/realm", "/realm/dreams", "/realm/cosmos"].includes(location.pathname)) {
+    return <Realm key={location.pathname} />;
+  }
+
   return (
     <Layout>
       <Routes>
@@ -50,7 +56,6 @@ function AppRoutes() {
         <Route path="/writing" element={<WritingPage />} />
         <Route path="/fun" element={<FunPage />} />
         <Route path="/article/*" element={<ArticlePage />} />
-        <Route path="/bookshelf" element={<HalfPavilion />} />
       </Routes>
     </Layout>
   );

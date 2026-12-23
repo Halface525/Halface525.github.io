@@ -1,0 +1,63 @@
+.study-room {
+  position:fixed; inset:0; background:#10121a; color:#fff1d8; isolation:isolate;
+}
+.study-room,.study-room * { cursor:auto !important; }
+.study-room :is(button,a,[title]),.study-room :is(button,a) * { cursor:pointer !important; }
+.room-scroll { position:absolute; inset:0; overflow:auto hidden; scrollbar-width:none; overscroll-behavior:contain; }
+.room-panorama { width:max(100vw,177.7dvh); aspect-ratio:1672/941; position:relative; top:50%; transform:translateY(-50%); }
+.room-art { position:absolute; inset:0; background:url("../assets/chengdu-study.png") center/cover; transition:filter 1.2s; }
+.room-art::after {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse 26% 44% at 32% 61%,#ffb65b30,transparent);
+  animation:lamplight 6s ease-in-out infinite alternate;
+}
+.midnight .room-art { filter:saturate(.6) brightness(.44) hue-rotate(6deg); }
+.midnight .room-art::after {
+  animation:none;
+  background:radial-gradient(ellipse 37% 46% at 28% 60%,#091125c9,transparent);
+}
+.room-rain { position:absolute; inset:7% 12% 39% 39%; overflow:hidden; pointer-events:none; }
+.room-rain i { position:absolute; width:1px; height:8%; top:-9%; background:linear-gradient(transparent,#c9e9ff69); animation:window-rain linear infinite; }
+@keyframes window-rain { to {transform:translate(-15px,1500%);} }
+@keyframes lamplight { to {opacity:.44;} }
+.room-spot {
+  position:absolute; width:64px; height:64px; transform:translate(-50%,-50%);
+  border-radius:50%; display:grid; place-items:center;
+}
+.room-spot::before,.room-spot::after { content:""; position:absolute; border-radius:50%; }
+.room-spot::before { width:8px; height:8px; background:#fff8e6; box-shadow:0 0 10px 2px #ffc678,0 0 4px 1px #000; }
+.room-spot::after { width:26px; height:26px; border:1px solid #fff5d9b0; box-shadow:0 0 3px #3223; animation:lamplight 2s ease infinite alternate; }
+.room-spot span { position:absolute; top:-19px; width:max-content; padding:5px 13px; border-radius:4px; background:#211914da; font-size:14px; opacity:0; transition:opacity .3s; }
+.room-spot:is(:hover,:focus-visible) span,.guided .room-spot span { opacity:1; }
+.study-room :is(header,footer) {
+  position:absolute; left:0; right:0; display:flex; align-items:center; justify-content:space-between;
+  padding:2.6vh 4vw; text-shadow:0 2px 6px black; pointer-events:none; font-size:14px;
+}
+.study-room header { top:0; background:linear-gradient(#060914bd,transparent); }
+.study-room footer { bottom:0; background:linear-gradient(transparent,#0b0908ce); }
+.study-room h1 { font-size:27px; letter-spacing:.23em; }
+.study-room h1 span { font-size:13px; padding-left:15px; border-left:1px solid #ffffff66; }
+.study-room time { font:14px monospace; letter-spacing:.13em; }
+.study-room :is(header,footer,nav) :is(a,button) { pointer-events:auto; min-height:44px; display:grid; align-items:center; }
+.study-room nav { position:absolute; bottom:10vh; right:4vw; background:#17130fee; border:1px solid #f8d9ac50; border-radius:8px; padding:10px 20px; }
+.study-room nav button { width:100%; text-align:left; min-width:120px; }
+.study-room :is(button,a):hover { color:#ffd590; }
+.room-panel { --paper:#201b17; --ink:#f5dfc6; --muted:#c6b09e; --line:#554435; --accent:#f1b776; background:linear-gradient(135deg,#342619,#171513); }
+.room-panel .mt-16 { margin-top:16px; }
+.library-tabs { display:flex; flex-wrap:wrap; font-size:14px; }
+.library-tabs button { padding:10px; min-height:44px; }
+.library-tabs [aria-pressed=true] { background:#fad29022; color:#ffcf8a; }
+.library a { display:flex; justify-content:space-between; gap:12px; padding:16px 0; border-top:1px solid #e9c18f38; }
+.library a small { white-space:nowrap; color:#cbb49a; }
+@media(max-aspect-ratio:1/1) {
+  .room-panorama { width:154dvh; }
+  .room-scroll { background:linear-gradient(#10101a,#17100c); }
+  .room-spot { width:52px; height:52px; }
+  .study-room footer { font-size:13px; }
+}
+@media(min-aspect-ratio: 2/1) {
+  .room-panorama { width:200dvh; margin:auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .study-room *,.study-room *::after { transition:none !important; animation:none !important; }
+}

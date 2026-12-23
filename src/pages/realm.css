@@ -1,0 +1,79 @@
+.realm {
+  position:fixed; inset:0; overflow:hidden; isolation:isolate;
+  background:radial-gradient(ellipse at 54% 53%,#101422 0%,#080a12 45%,#030407 92%);
+  color:#eeeae2;
+}
+.realm,.realm * { cursor:auto !important; }
+.realm :is(button,a):enabled,.realm a,.realm a *,.realm button:enabled * { cursor:pointer !important; }
+.realm :focus-visible { outline:1px solid #ecd7b4; outline-offset:6px; }
+.realm-space { position:absolute; inset:0; touch-action:none; animation:appear-sky 1.1s both; }
+.realm-space[data-dragging] { cursor:grabbing !important; }
+.sky-dust { position:absolute; width:118%; height:118%; left:-9%; top:-9%; pointer-events:none; }
+.realm header,.realm footer {
+  display:flex; align-items:center; justify-content:space-between;
+  position:absolute; left:5vw; right:5vw; z-index:2; pointer-events:none;
+  font:13px var(--font-sans); color:#b4b8c3; letter-spacing:.12em;
+}
+.realm header { top:5vh; }
+.realm footer { bottom:max(4vh,env(safe-area-inset-bottom)); }
+.realm header a,.realm footer button { pointer-events:auto; padding:14px 0; font:inherit; letter-spacing:inherit; }
+.realm :is(a,button):hover { color:#ffdbac; }
+.realm h1 { display:flex; align-items:center; gap:22px; font:400 28px var(--font-display); color:#faf5ea; letter-spacing:.24em; }
+.realm h1 small { font:italic 15px var(--font-display); color:#abb0bf; letter-spacing:.08em; }
+.world { position:absolute; width:var(--size); aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); }
+.world canvas { position:absolute; width:150%; height:150%; top:-25%; left:-25%; pointer-events:none; transition:scale .65s,filter .65s; }
+.world:is(:hover,:focus-visible):enabled canvas { scale:1.08; filter:brightness(1.17); }
+.world.no-gl { background:radial-gradient(circle at 66% 26%,#ffe0b6,#3e818b 26%,#0a121e 68%); }
+.world.no-gl.planet-1 { background:radial-gradient(circle at 28% 28%,white,#999ad4 26%,#352853 72%,#abdce8); }
+.planet-0 { left:24%; top:43%; --size:min(23vw,34vh); }
+.planet-1 { left:72%; top:29%; --size:min(15vw,22vh); }
+.planet-2 { left:56%; top:66%; --size:min(18vw,26vh); }
+.world-label { display:grid; position:absolute; top:calc(100% + 16px); left:50%; translate:-50%; gap:6px; white-space:nowrap; text-align:center; }
+.world-label strong { font:400 23px var(--font-display); letter-spacing:.3em; padding-left:.3em; }
+.world-label small,.exhibition small { color:#b5b7c1; text-transform:uppercase; font:11px var(--font-sans); letter-spacing:.26em; }
+.world-label em { opacity:0; font:13px var(--font-body); transition:opacity .3s; }
+.world:is(:hover,:focus-visible) em { opacity:1; }
+.realm.leaving .realm-space { animation:approach .87s cubic-bezier(.65,0,.6,1) both; }
+.realm.leaving :is(header,footer,.world-label) { opacity:0; transition:opacity .24s; }
+@keyframes approach {
+  0% { transform:scale(1); }
+  60% { opacity:1; }
+  100% { transform:scale(5) translate(var(--dx),var(--dy)); opacity:0; }
+}
+@keyframes appear-sky { from {opacity:0; transform:scale(1.08);} to {opacity:1;transform:scale(1);} }
+.gallery .world { top:51%; left:25%; --size:min(31vw,54vh); }
+.exhibition {
+  position:absolute; left:49%; right:7%; top:18%; bottom:6%;
+  overflow:auto; scrollbar-color:#565967 transparent; scrollbar-width:thin;
+  padding:0 3% 5vh 0; animation:appear-sky .65s both;
+}
+.exhibition h2 { font:400 clamp(30px,4vw,54px) var(--font-display); letter-spacing:.22em; margin:12px 0 30px; }
+.exhibition a { display:flex; gap:20px; padding:24px 0; align-items:baseline; border-top:1px solid #ffffff26; }
+.exhibition h3 { font-size:19px; }
+.exhibition p { font:14px/1.85 var(--font-body); margin-top:.55em; color:#b0b4c0; }
+.exhibition a span { margin-left:auto; }
+@media(max-width:720px),(max-aspect-ratio: 4/5) {
+  .realm header { top:3vh; }
+  .realm footer { bottom:2vh; font-size:12px; letter-spacing:.02em; }
+  .realm h1 { font-size:23px; }
+  .realm h1 small { display:none; }
+  .planet-0 { top:25%; left:30%; --size:min(36vw,20vh); }
+  .planet-1 { top:46%; left:73%; --size:min(29vw,16vh); }
+  .planet-2 { top:70%; left:32%; --size:min(34vw,18vh); }
+  .world-label { top:calc(100% + 8px); gap:3px; }
+  .world-label strong { font-size:19px; }
+  .world-label em { display:none; }
+  .gallery .world { top:21%; left:50%; --size:18vh; }
+  .exhibition { left:7%; right:5%; top:34%; bottom:2%; }
+  .exhibition a { gap:10px; }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .realm header { top:1vh; }
+  .realm footer { bottom:0; }
+  .world-label em { display:none; }
+  .world-label { top:100%; }
+  .planet-2 { top:55%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .realm * { animation:none !important; transition:none !important; }
+}

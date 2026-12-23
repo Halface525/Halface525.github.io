@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { useParams, useNavigate } from "react-router";
+import { Link, useParams, useNavigate } from "react-router";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -7,7 +7,10 @@ import remarkBreaks from "remark-breaks";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useArticle } from "../hooks/useArticle";
 import { GiscusComments } from "../components/GiscusComments";
-import { searchIndex } from "../data/siteData";
+import { techArticlesData } from "../data/techArticles";
+import { writingArticlesData } from "../data/writingArticles";
+import { ReaderNav } from "../components/ReaderNav";
+import "./reader.css";
 import { getCategoryLabel, formatDate } from "../utils/helpers";
 
 /** 装饰性分隔线，替代默认 <hr> */
@@ -29,7 +32,7 @@ function ArticleDivider() {
 }
 
 /** 检测 remark-math 生成的 code 节点并还原为 $...$ / $$...$$，供 MathJax 排版 */
-// eslint-disable-next-line react/prop-types
+/* eslint-disable react/prop-types */
 function MathCode({ className, children }) {
   const isBlock = className?.includes("math-display");
   const value = String(children).replace(/\n$/, "");
@@ -41,13 +44,18 @@ function MathCode({ className, children }) {
 
 export function ArticlePage() {
   const { "*": filePath } = useParams();
+  return <Reader key={filePath} decodedPath={filePath || ""} />;
+}
+
+function Reader({ decodedPath }) {
   const navigate = useNavigate();
   const articleRef = useRef(null);
-  const decodedPath = filePath ? decodeURIComponent(filePath) : "";
+  const study = decodedPath.startsWith("content/study/");
+  const articles = study ? techArticlesData : writingArticlesData;
   const { data, loading, error } = useArticle(decodedPath);
 
   const meta = useMemo(() => {
-    const found = searchIndex.find((item) => item.file === decodedPath);
+    const found = articles.find((item) => item.file === decodedPath);
     if (found) return found;
     if (data?.metadata) {
       return {
@@ -57,7 +65,7 @@ export function ArticlePage() {
       };
     }
     return null;
-  }, [decodedPath, data]);
+  }, [decodedPath, data, articles]);
 
   useDocumentTitle(meta?.title ? `${meta.title} — Halface` : "文章 — Halface");
 
@@ -95,7 +103,7 @@ export function ArticlePage() {
     };
   }, [data?.content]);
 
-  if (loading) {
+  if (loading || (!error && !data)) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-24 text-center" style={{ color: "var(--muted)" }}>
         <i className="fas fa-circle-notch fa-spin mr-2"></i>
@@ -117,45 +125,34 @@ export function ArticlePage() {
     );
   }
 
+  const label = getCategoryLabel(meta.category);
+  const series = articles.filter(item => item.category === meta.category)
+    .sort((a, b) => study ? a.file.localeCompare(b.file, "zh", { numeric: true }) : a.date.localeCompare(b.date));
+  const index = series.findIndex(item => item.file === decodedPath);
+  const hasNeighbors = index >= 0 && series.length > 1;
+  const home = study ? "/study" : "/writing";
+
   return (
-    <section id="article-detail" className="page active py-16 md:py-24">
-      <div className="max-w-3xl mx-auto px-6">
-        <button onClick={() => navigate(-1)} className="mag-btn text-xs mb-8">
-          <i className="fas fa-arrow-left mr-2"></i>返回
-        </button>
-
-        <article ref={articleRef} className="article-body">
-          <div
-            className="mb-10 pb-6"
-            style={{ borderBottom: "1px solid var(--line)" }}
-          >
-            <h1 className="font-display text-3xl md:text-4xl font-bold mb-6">
-              {meta?.title || "无标题"}
-            </h1>
-            {meta?.date && (
-              <div
-                className="flex flex-wrap gap-4 text-sm"
-                style={{
-                  color: "var(--muted)",
-                  fontFamily: "'Inter', sans-serif",
-                }}
-              >
-                <span>{formatDate(meta.date)}</span>
-                {meta.category && (
-                  <span>{getCategoryLabel(meta.category)}</span>
-                )}
-                <span>
-                  <i className="fas fa-eye mr-1"></i>
-                  <span id="busuanzi_page_pv"></span> 次浏览
-                </span>
-                <span>
-                  <i className="fas fa-user mr-1"></i>
-                  <span id="busuanzi_page_uv"></span> 人
-                </span>
-              </div>
-            )}
+    <section id="article-detail" className={`reader ${study ? "notes" : "essay"}`}>
+      <ReaderNav body={articleRef} series={series} label={label} study={study} />
+      <div className="reading-column">
+        <div className="reader-path">
+          <button onClick={() => window.history.state?.idx ? navigate(-1) : navigate(home)}>← 返回</button>
+          <Link to={home}>{study ? "半学" : "半文"} / {label}</Link>
+        </div>
+        <header className="reader-title">
+          <div className="reader-kicker">{study
+            ? `${label}  /  ${String(index + 1).padStart(2, "0")} OF ${series.length}`
+            : `HALFACE   ·   ${label}`}</div>
+          <h1>{meta.title}</h1>
+          <div className="reader-meta">
+            {meta.date && <time>{formatDate(String(meta.date))}</time>}
+            {meta.readTime && <span>约 {meta.readTime.replace("min", "分钟")}</span>}
+            <span id="busuanzi_page_pv" />
+            <span id="busuanzi_page_uv" />
           </div>
-
+        </header>
+        <article ref={articleRef} className="article-body">
           {data?.content && (
             <ReactMarkdown
               remarkPlugins={[remarkGfm, remarkMath, remarkBreaks]}
@@ -181,11 +178,25 @@ export function ArticlePage() {
             </ReactMarkdown>
           )}
         </article>
+        {hasNeighbors && (
+          <nav className="reader-next" aria-label="相邻文章">
+            {[-1, 1].map(step => {
+              const item = series[index + step];
+              return item && (
+                <Link key={item.file} to={`/article/${item.file}`} data-step={step}>
+                  <small>{step < 0 ? "← 上一篇" : "下一篇 →"}</small>
+                  {item.title}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
 
-        <div className="mt-16 pt-8" style={{ borderTop: "1px solid var(--line)" }}>
+        <div className="mt-16 pt-8" style={hasNeighbors ? undefined : { borderTop: "1px solid var(--line)" }}>
           <GiscusComments />
         </div>
       </div>
     </section>
   );
 }
+

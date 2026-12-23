@@ -102,6 +102,7 @@ export const searchIndex = [
   { title: "最后的话260731（一）", file: "content/writing/thinking/05-zuihoudehua-1.md", category: "thinking", section: "半文", date: "2026.07.31" },
   { title: "八月二十七日胡言乱语", file: "content/writing/thinking/06-huyanluanyu.md", category: "thinking", section: "半文", date: "2026.08.27" },
   { title: "九月以来的几个梦", file: "content/writing/thinking/08-jiuyueyilaidejigemeng.md", category: "thinking", section: "半文", date: "2026.09.15" },
+  { title: "北方来信", file: "content/writing/thinking/09-beifanglaixin.md", category: "thinking", section: "半文", date: "2026.11.30" },
   { title: "永远生猛的黄金时代", file: "content/writing/reading/01-yongyuanshengmeng.md", category: "reading", section: "半文", date: "2025.04.20" },
   { title: "满江红·游四姑娘山", file: "content/writing/travel/01-manjianghong-siguniangshan.md", category: "travel", section: "半文", date: "2025.10.03" },
   { title: "水调歌头·剑门", file: "content/writing/travel/02-shuidiaogetou-jianmen.md", category: "travel", section: "半文", date: "2025.04.05" },
@@ -109,9 +110,10 @@ export const searchIndex = [
 
 // 首页最近更新数据（按日期倒序，最多保留 5 条）
 export const updatesData = [
-  { id: "01", title: "新增项目 Halface Prize", desc: "半趣栏目新项目：一个只奖励「有趣」的奖项——不比功绩，只问是否有趣。个人出资，每轮奖金为账户全部余额，抽奖后归零", date: "2026.10.07", action: { type: "navigate", target: "/fun" } },
-  { id: "02", title: "新增《九月以来的几个梦》", desc: "半思栏目新文：失眠的九月，记下两个梦——只有风的世界里被推向死寂，结满柠檬的树下尝到极酸", date: "2026.09.15", action: { type: "article", file: "content/writing/thinking/08-jiuyueyilaidejigemeng.md", category: "thinking" } },
-  { id: "03", title: "阵列处理系列更新至 8 篇", desc: "新增《参数估计（II）：实用算法》：Bartlett/MVDR、MUSIC/求根MUSIC、LS 与 TLS-ESPRIT、空间平滑去相干、波束空间与二维 DOA 估计，DOA 估计的实用算法工具箱", date: "2026.08.28", action: { type: "navigate", target: "/study" } },
-  { id: "04", title: "新增《八月二十七日胡言乱语》", desc: "半思栏目新文：一场天地颠倒的梦，黑白面具的你与海天一色的红。中元节的雨，最后一次拥抱", date: "2026.08.27", action: { type: "article", file: "content/writing/thinking/06-huyanluanyu.md", category: "thinking" } },
-  { id: "05", title: "新增项目 SkillNexus", desc: "半趣栏目新项目：统一管理多 Agent 技能库的跨平台桌面工具（Tauri），一套技能库接入所有 Agent", date: "2026.08.05", action: { type: "navigate", target: "/fun" } },
+  { id: "01", title: "新增《北方来信》", desc: "半思栏目新文：从成都的银杏树下走到金沙公交站，坐一班夜车，想一场北方的大雪。", date: "2026.11.30", action: { type: "article", file: "content/writing/thinking/09-beifanglaixin.md", category: "thinking" } },
+  { id: "02", title: "新增项目 Halface Prize", desc: "半趣栏目新项目：一个只奖励「有趣」的奖项——不比功绩，只问是否有趣。个人出资，每轮奖金为账户全部余额，抽奖后归零", date: "2026.10.07", action: { type: "navigate", target: "/fun" } },
+  { id: "03", title: "新增《九月以来的几个梦》", desc: "半思栏目新文：失眠的九月，记下两个梦——只有风的世界里被推向死寂，结满柠檬的树下尝到极酸", date: "2026.09.15", action: { type: "article", file: "content/writing/thinking/08-jiuyueyilaidejigemeng.md", category: "thinking" } },
+  { id: "04", title: "阵列处理系列更新至 8 篇", desc: "新增《参数估计（II）：实用算法》：Bartlett/MVDR、MUSIC/求根MUSIC、LS 与 TLS-ESPRIT、空间平滑去相干、波束空间与二维 DOA 估计，DOA 估计的实用算法工具箱", date: "2026.08.28", action: { type: "navigate", target: "/study" } },
+  { id: "05", title: "新增《八月二十七日胡言乱语》", desc: "半思栏目新文：一场天地颠倒的梦，黑白面具的你与海天一色的红。中元节的雨，最后一次拥抱", date: "2026.08.27", action: { type: "article", file: "content/writing/thinking/06-huyanluanyu.md", category: "thinking" } },
+  { id: "06", title: "新增项目 SkillNexus", desc: "半趣栏目新项目：统一管理多 Agent 技能库的跨平台桌面工具（Tauri），一套技能库接入所有 Agent", date: "2026.08.05", action: { type: "navigate", target: "/fun" } },
 ];
