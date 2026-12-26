@@ -8,6 +8,10 @@ import { writingArticlesData } from "../data/writingArticles";
 import { projectsList } from "../data/siteData";
 import { GiscusComments } from "../components/GiscusComments";
 import { Mailbox } from "./Relics";
+import { paintCabinet, paintBinding } from "../room/cabinet";
+import { fixtures, startRoom } from "../room/game";
+import { currentPeriod, periods } from "../room/weather";
+import roomArt from "../assets/pixel-study.png";
 import "./studyRoom.css";
 
 const SHELVES = [
@@ -58,25 +62,46 @@ function bookItems(book) {
     }));
 }
 
-const objects = [
-  ["藏书架", 9, 39], ["台灯", 34, 45], ["窗外", 62, 32],
-  ["未来信箱", 23, 84], ["留言簿", 54, 80], ["收音机", 79, 67],
-];
-const drops = Array.from({length:94},(_,i)=>({
-  left:(i*47.3)%100+"%", animationDelay:-(i%19)*.37+"s",
-  animationDuration:1.1+(i%11)*.12+"s",
-}));
+const heights=[81,73,77,70,84,79,76,82];
 
 function Library(){
-  const [current,setCurrent]=useState(SHELVES[0].books[0]);
+  const [current,setCurrent]=useState(null);
+  const lastBook=useRef(null);
+  const back=useRef(null);
+  useEffect(()=>{
+    const button=current?back.current:lastBook.current;
+    button?.focus({preventScroll:true});
+    if(button) button.closest(".room-sheet").scrollTop=0;
+  },[current]);
   return <div className="library">
-    {SHELVES.map(shelf=>
-      <div className="library-tabs" key={shelf.label}>
-        {shelf.books.map(book=>
-          <button key={book.category} aria-pressed={book===current} onClick={()=>setCurrent(book)}>{book.title}</button>)}
-      </div>)}
-    {bookItems(current).map(item=>
-      <Link key={item.target} to={item.target}>{item.title}<small>{item.date || item.readTime} ↗</small></Link>)}
+    <div hidden={!!current} className="pixel-cabinet">
+      <canvas ref={paintCabinet} width="240" height="220" aria-hidden="true"/>
+      {SHELVES.map((shelf,row)=>
+        <div className="shelf-volumes" key={shelf.label} role="group" aria-label={row?"半学":"半文与半趣"}>
+          {shelf.books.map((book,i)=>{
+            const id=row*4+i;
+            const count=bookItems(book).length;
+            return <button key={book.category} className="volume"
+              style={{height:heights[id]/.88+"%"}}
+              aria-label={book.title+" · "+count+(book.kind==="project"?" 个项目":" 篇")}
+              onClick={e=>{lastBook.current=e.currentTarget;setCurrent(book);}}>
+              <canvas ref={node=>paintBinding(node,id)} width="30" height="88" aria-hidden="true"/>
+              <strong>{book.title}</strong>
+              <span>{count}</span>
+            </button>;
+          })}
+        </div>)}
+    </div>
+    {current && <div className="volume-pages" onKeyDown={event=>{
+      if(event.key==="Escape"){event.preventDefault();setCurrent(null);}
+    }}>
+      <div>
+        <button ref={back} onClick={()=>setCurrent(null)}>← 放回书架</button>
+        <strong>{current.title} · 目录</strong>
+      </div>
+      {bookItems(current).map(item=>
+        <Link key={item.target} to={item.target}>{item.title}<small>{item.date || item.readTime} ↗</small></Link>)}
+    </div>}
   </div>;
 }
 
@@ -90,68 +115,92 @@ function RoomClock(){
 }
 
 export function HalfPavilion() {
-  useDocumentTitle("人间 · 半阁 — Halface");
+  useDocumentTitle("半城 · 人间 — Halface");
   const music=useMusicPlayer();
   const modal=useRef(null);
-  const panorama=useRef(null);
+  const canvas=useRef(null);
+  const controls=useRef({});
   const [active,setActive]=useState(null);
   const [lamp,setLamp]=useState(true);
   const [rain,setRain]=useState(true);
   const [guide,setGuide]=useState(false);
+  const [period,setPeriod]=useState(null);
+  const [ready,setReady]=useState(false);
+  const [failed,setFailed]=useState(false);
   useEffect(()=>{
-    const el=panorama.current;
-    function center(){el.scrollLeft=(el.scrollWidth-el.clientWidth)*.5;}
-    center();
-    window.addEventListener("resize",center);
-    return ()=>window.removeEventListener("resize",center);
+    const art=new Image();
+    let dispose;
+    art.onload=()=>{
+      dispose=startRoom(canvas.current,art,controls);
+      setReady(true);
+    };
+    art.onerror=()=>setFailed(true);
+    art.src=roomArt;
+    return ()=>{art.onload=null;art.onerror=null;dispose?.();};
   },[]);
   function activateObject(index){
-    setGuide(false);
-    if(index===1) return setLamp(!lamp);
-    if(index===2) return setRain(!rain);
+    if(index===1){setLamp(!lamp);return lamp?"熄灯了。":"灯亮了。";}
+    if(index===2){setRain(!rain);return rain?"雨停了。":"成都又下雨了。";}
+    if(index===6) return "呼噜噜……";
+    if(index===7) return "炉火正暖。";
+    if(index===8){
+      const next=period===3?null:((period??currentPeriod())+1)%4;
+      setPeriod(next);
+      return next===null?"回到现在":"一觉醒来，已是"+periods[next];
+    }
+    if(index===10) return "靠一会儿，听听窗外。";
+    if(index===9){window.location.hash="/realm";return;}
     setActive(index);
     modal.current.showModal();
   }
   function label(i){
     if(i===1) return lamp?"熄灯":"开灯";
     if(i===2) return rain?"停雨":"落雨";
-    return objects[i][0];
+    if(i===8 && period===3) return "回到现在";
+    return fixtures[i][0];
   }
-  return <section className={`study-room${lamp?"":" midnight"}${guide?" guided":""}`}>
-    <div className="room-scroll" ref={panorama}>
-      <div className="room-panorama">
-        <div className="room-art"/>
-        {rain && <div className="room-rain" aria-hidden="true">
-          {drops.map((style,i)=><i key={i} style={style}/>)}
-        </div>}
-        {objects.map(([title,left,top],index)=>
-          <button key={title} aria-label={label(index)} className="room-spot"
-            style={{left:left+"%",top:top+"%"}} onClick={()=>activateObject(index)}>
-            <span>{label(index)}</span>
-          </button>)}
-      </div>
-    </div>
+  useEffect(()=>{
+    Object.assign(controls.current,{action:activateObject,label,lamp,rain,period,
+      paused:()=>guide||modal.current.open,playing:music.isPlaying});
+  });
+  function visit(i){
+    setGuide(false);
+    if(!ready) activateObject(i);
+    else controls.current.go?.(i);
+  }
+  return <section className="study-room">
     <header>
-      <h1>人间 <span>半阁</span></h1>
-      <Link to="/realm">←&emsp;返回半境</Link>
+      <h1>半城 <span>人间小屋</span></h1>
+      <Link to="/realm">← 返回半境</Link>
     </header>
+    <div className="game-frame">
+      <canvas ref={canvas} tabIndex={0} aria-label="像素小屋。点击地面移动，点击家具互动。方向键或 WASD 移动，E 互动。"/>
+      {!ready && <p>{failed?"地图加载失败，可从物件菜单访问书房。":"正在推开木门…"}</p>}
+    </div>
     <footer>
       <RoomClock/>
-      {music.isPlaying && <button onClick={()=>activateObject(5)}>♫ {music.playlist[music.currentIndex].title}</button>}
-      <button aria-expanded={guide} onClick={()=>setGuide(!guide)}>{guide?"收起 ×":"探索书房 ＋"}</button>
+      <span className="key-hint">方向键 / WASD 移动&emsp;·&emsp;E 互动&emsp;·&emsp;点击寻路</span>
+      <span className="touch-hint">滑动看房间 · 点按行走</span>
+      {music.isPlaying && <button className="playing" onClick={()=>visit(5)}>♫ {music.playlist[music.currentIndex].title}</button>}
+      <button className="guide-toggle" aria-expanded={guide} onClick={()=>setGuide(!guide)}>{guide?"收起 ×":"物件 ＋"}</button>
     </footer>
-    {guide && <nav aria-label="房间物件">
-      {objects.map(([name],i)=><button key={name} onClick={()=>activateObject(i)}>{label(i)}</button>)}
+    {guide && <nav aria-label="房间物件" onKeyDown={e=>{if(e.key==="Escape")setGuide(false);}}>
+      {fixtures.map(([name],i)=><button key={name} onClick={()=>visit(i)}>{label(i)}</button>)}
     </nav>}
-    <dialog className="signal-panel room-panel" ref={modal} aria-label={objects[active]?.[0]}
+    <dialog className="room-panel" data-item={active} ref={modal} aria-label={fixtures[active]?.[0]}
       onClick={e=>{if(e.target===modal.current) modal.current.close();}} onClose={()=>setActive(null)}>
       <div>
-        <button className="signal-close" aria-label="关闭" onClick={()=>modal.current.close()}>×</button>
-        <h2>{objects[active]?.[0]}</h2>
+        <div className="room-bar">
+          <i aria-hidden="true"/>
+          <h2>{fixtures[active]?.[0]}</h2>
+          <button aria-label="关闭" onClick={()=>modal.current.close()}>×</button>
+        </div>
+        <div className="room-sheet">
         {active===0 && <Library/>}
         {active===3 && <Mailbox future/>}
-        {active===4 && <><small>在半阁留下一句话 · Giscus</small><GiscusComments/></>}
+        {active===4 && <><small>翻开这一页，给来过小屋的人留句话吧。</small><GiscusComments theme="light"/></>}
         {active===5 && <RadioPlayer {...music}/>}
+        </div>
       </div>
     </dialog>
   </section>;

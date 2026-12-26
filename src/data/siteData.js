@@ -110,9 +110,9 @@ export const searchIndex = [
 
 // 首页最近更新数据（按日期倒序，最多保留 5 条）
 export const updatesData = [
-  { id: "01", title: "半境上线 · 穿过头像，去看星空", desc: "点开半面的头像，穿过漩涡，抵达人间、梦境与万象。去成都雨夜的书房坐坐，或在星空里找找七个彩蛋，给未来的自己写封信。", date: "2026.12.23", action: { type: "navigate", target: "/realm" } },
-  { id: "02", title: "半学与半文 · 阅读页焕新", desc: "半学新增系列导航和随阅读高亮的章节目录，半文换上留白更宽的单栏排版。两边都能查看阅读进度、翻到相邻文章，手机上也能随时展开目录。", date: "2026.12.23", action: { type: "article", file: "content/study/signal/array-processing/08-shiyongsuanfa.md", category: "array" } },
-  { id: "03", title: "新增《北方来信》", desc: "半思栏目新文：从成都的银杏树下走到金沙公交站，坐一班夜车，想一场北方的大雪。", date: "2026.11.30", action: { type: "article", file: "content/writing/thinking/09-beifanglaixin.md", category: "thinking" } },
-  { id: "04", title: "新增项目 Halface Prize", desc: "半趣栏目新项目：一个只奖励「有趣」的奖项——不比功绩，只问是否有趣。个人出资，每轮奖金为账户全部余额，抽奖后归零", date: "2026.10.07", action: { type: "navigate", target: "/fun" } },
-  { id: "05", title: "新增《九月以来的几个梦》", desc: "半思栏目新文：失眠的九月，记下两个梦——只有风的世界里被推向死寂，结满柠檬的树下尝到极酸", date: "2026.09.15", action: { type: "article", file: "content/writing/thinking/08-jiuyueyilaidejigemeng.md", category: "thinking" } },
+  { id: "01", title: "半城 · 人间小屋开门了", desc: "推开木门，和小橘猫打个招呼。走到书架前抽一本书，打开收音机，或在窗边给未来的自己写封信。点击地面就能走动，也可以用方向键移动，按 E 互动。", date: "2026.12.26", action: { type: "navigate", target: "/bookshelf" } },
+  { id: "02", title: "半境上线 · 穿过头像，去看星空", desc: "点开半面的头像，穿过漩涡，抵达人间、梦境与万象。去成都雨夜的书房坐坐，或在星空里找找七个彩蛋，给未来的自己写封信。", date: "2026.12.23", action: { type: "navigate", target: "/realm" } },
+  { id: "03", title: "半学与半文 · 阅读页焕新", desc: "半学新增系列导航和随阅读高亮的章节目录，半文换上留白更宽的单栏排版。两边都能查看阅读进度、翻到相邻文章，手机上也能随时展开目录。", date: "2026.12.23", action: { type: "article", file: "content/study/signal/array-processing/08-shiyongsuanfa.md", category: "array" } },
+  { id: "04", title: "新增《北方来信》", desc: "半思栏目新文：从成都的银杏树下走到金沙公交站，坐一班夜车，想一场北方的大雪。", date: "2026.11.30", action: { type: "article", file: "content/writing/thinking/09-beifanglaixin.md", category: "thinking" } },
+  { id: "05", title: "新增项目 Halface Prize", desc: "半趣栏目新项目：一个只奖励「有趣」的奖项——不比功绩，只问是否有趣。个人出资，每轮奖金为账户全部余额，抽奖后归零", date: "2026.10.07", action: { type: "navigate", target: "/fun" } },
 ];

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { GISCUS_CONFIG } from "../data/siteData";
 
-export function GiscusComments() {
+// eslint-disable-next-line react/prop-types
+export function GiscusComments({ theme = GISCUS_CONFIG.theme }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export function GiscusComments() {
     script.setAttribute("data-reactions-enabled", GISCUS_CONFIG.reactionsEnabled);
     script.setAttribute("data-emit-metadata", GISCUS_CONFIG.emitMetadata);
     script.setAttribute("data-input-position", GISCUS_CONFIG.inputPosition);
-    script.setAttribute("data-theme", GISCUS_CONFIG.theme);
+    script.setAttribute("data-theme", theme);
     script.setAttribute("data-lang", GISCUS_CONFIG.lang);
     script.crossOrigin = "anonymous";
     script.async = true;
@@ -30,7 +31,7 @@ export function GiscusComments() {
     return () => {
       container.innerHTML = "";
     };
-  }, []);
+  }, [theme]);
 
   return <div ref={ref} className="mt-16" />;
 }
