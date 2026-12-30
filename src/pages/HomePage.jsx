@@ -240,7 +240,7 @@ export function HomePage() {
                 className="inline-block text-xs tracking-[0.3em] uppercase mb-6"
                 style={{ color: "var(--muted)", fontFamily: "'Inter', sans-serif" }}
               >
-                Personal Magazine &mdash; 2026
+                Personal Magazine &mdash; 2027
               </span>
             </div>
             <h1
