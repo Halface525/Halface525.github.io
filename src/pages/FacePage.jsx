@@ -45,7 +45,7 @@ export function FacePage() {
                 color: "var(--ink)",
               }}
             >
-              志向做一个伟大的人，努力做一个真诚的人，一定做一个善良的人，最好做一个死人。
+              志向做一个伟大的人，努力做一个真诚的人，一定做一个善良的人。
             </blockquote>
             <div className="mag-divider my-10"></div>
             <h3 className="font-display text-2xl font-bold mb-6">标签</h3>
