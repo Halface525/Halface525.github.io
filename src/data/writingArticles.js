@@ -1,4 +1,5 @@
 export const writingArticlesData = [
+  { file: "content/writing/thinking/11-tuzhong.md", category: "thinking", title: "途中", date: "2027-01-01", readTime: "40 min", emoji: "", desc: "我在二十岁这一年的冬天，做过一件很没有出息的事情。我把一个姑娘从她的宿舍走到我们时常见面的地方所需的时间，拿一只钟，重新过了一遍。" },
   { file: "content/writing/thinking/09-beifanglaixin.md", category: "thinking", title: "北方来信", date: "2026-11-30", readTime: "6 min", emoji: "", desc: "朋友，就随我走吧，就沿着西源大道一直往东走吧，看见感兴趣的小饭馆就停下来吃点晚饭，我们拥有着足够的时间呢。" },
   { file: "content/writing/thinking/08-jiuyueyilaidejigemeng.md", category: "thinking", title: "九月以来的几个梦", date: "2026-09-15", readTime: "5 min", emoji: "", desc: "九月以来失眠越来越严重了，能睡着的几个小时里也疯狂做梦。只有风的世界里，我被一次次推向死寂的点，直至消失；结满柠檬的树下，那唯一不同的果实，酸到眼眶都湿了。" },
   { file: "content/writing/thinking/06-huyanluanyu.md", category: "thinking", title: "八月二十七日胡言乱语", date: "2026-08-27", readTime: "4 min", emoji: "", desc: "丢了好多东西，面对好多选择，被迫接受好多情绪…一场天地颠倒的梦，黑白面具的你，海天一色的红。中元节的雨，最后一次拥抱。" },

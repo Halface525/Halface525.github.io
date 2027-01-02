@@ -103,6 +103,7 @@ export const searchIndex = [
   { title: "八月二十七日胡言乱语", file: "content/writing/thinking/06-huyanluanyu.md", category: "thinking", section: "半文", date: "2026.08.27" },
   { title: "九月以来的几个梦", file: "content/writing/thinking/08-jiuyueyilaidejigemeng.md", category: "thinking", section: "半文", date: "2026.09.15" },
   { title: "北方来信", file: "content/writing/thinking/09-beifanglaixin.md", category: "thinking", section: "半文", date: "2026.11.30" },
+  { title: "途中", file: "content/writing/thinking/11-tuzhong.md", category: "thinking", section: "半文", date: "2027.01.01" },
   { title: "永远生猛的黄金时代", file: "content/writing/reading/01-yongyuanshengmeng.md", category: "reading", section: "半文", date: "2025.04.20" },
   { title: "满江红·游四姑娘山", file: "content/writing/travel/01-manjianghong-siguniangshan.md", category: "travel", section: "半文", date: "2025.10.03" },
   { title: "水调歌头·剑门", file: "content/writing/travel/02-shuidiaogetou-jianmen.md", category: "travel", section: "半文", date: "2025.04.05" },
@@ -110,9 +111,9 @@ export const searchIndex = [
 
 // 首页最近更新数据（按日期倒序，最多保留 5 条）
 export const updatesData = [
-  { id: "01", title: "半城 · 人间小屋开门了", desc: "推开木门，和小橘猫打个招呼。走到书架前抽一本书，打开收音机，或在窗边给未来的自己写封信。点击地面就能走动，也可以用方向键移动，按 E 互动。", date: "2026.12.26", action: { type: "navigate", target: "/bookshelf" } },
-  { id: "02", title: "半境上线 · 穿过头像，去看星空", desc: "点开半面的头像，穿过漩涡，抵达人间、梦境与万象。去成都雨夜的书房坐坐，或在星空里找找七个彩蛋，给未来的自己写封信。", date: "2026.12.23", action: { type: "navigate", target: "/realm" } },
-  { id: "03", title: "半学与半文 · 阅读页焕新", desc: "半学新增系列导航和随阅读高亮的章节目录，半文换上留白更宽的单栏排版。两边都能查看阅读进度、翻到相邻文章，手机上也能随时展开目录。", date: "2026.12.23", action: { type: "article", file: "content/study/signal/array-processing/08-shiyongsuanfa.md", category: "array" } },
-  { id: "04", title: "新增《北方来信》", desc: "半思栏目新文：从成都的银杏树下走到金沙公交站，坐一班夜车，想一场北方的大雪。", date: "2026.11.30", action: { type: "article", file: "content/writing/thinking/09-beifanglaixin.md", category: "thinking" } },
-  { id: "05", title: "新增项目 Halface Prize", desc: "半趣栏目新项目：一个只奖励「有趣」的奖项——不比功绩，只问是否有趣。个人出资，每轮奖金为账户全部余额，抽奖后归零", date: "2026.10.07", action: { type: "navigate", target: "/fun" } },
+  { id: "01", title: "新增《途中》", desc: "半思 11 · 二十岁那年冬天，我在电脑里翻出旧日的聊天记录，拿一只钟，重新过了一遍她走来见我的那段时间。", date: "2027.01.01", action: { type: "article", file: "content/writing/thinking/11-tuzhong.md", category: "thinking" } },
+  { id: "02", title: "半城 · 人间小屋开门了", desc: "推开木门，和小橘猫打个招呼。走到书架前抽一本书，打开收音机，或在窗边给未来的自己写封信。点击地面就能走动，也可以用方向键移动，按 E 互动。", date: "2026.12.26", action: { type: "navigate", target: "/bookshelf" } },
+  { id: "03", title: "半境上线 · 穿过头像，去看星空", desc: "点开半面的头像，穿过漩涡，抵达人间、梦境与万象。去成都雨夜的书房坐坐，或在星空里找找七个彩蛋，给未来的自己写封信。", date: "2026.12.23", action: { type: "navigate", target: "/realm" } },
+  { id: "04", title: "半学与半文 · 阅读页焕新", desc: "半学新增系列导航和随阅读高亮的章节目录，半文换上留白更宽的单栏排版。两边都能查看阅读进度、翻到相邻文章，手机上也能随时展开目录。", date: "2026.12.23", action: { type: "article", file: "content/study/signal/array-processing/08-shiyongsuanfa.md", category: "array" } },
+  { id: "05", title: "新增《北方来信》", desc: "半思栏目新文：从成都的银杏树下走到金沙公交站，坐一班夜车，想一场北方的大雪。", date: "2026.11.30", action: { type: "article", file: "content/writing/thinking/09-beifanglaixin.md", category: "thinking" } },
 ];
